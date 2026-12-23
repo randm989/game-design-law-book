@@ -6,9 +6,13 @@ Most design documents are organised by topic. A Law Book is organised by what de
 decision gets a number and one home, and lists what it leans on and what it holds up. When one thing
 changes, the document says what else has to change.
 
+Your game will also need a trailer or a cutscene. For that there is [`SHOT_SHEET.md`](SHOT_SHEET.md),
+a guide to AI videos whose shots belong together.
+
 ## Start a new game
 
 1. Click **Use this template** on GitHub, or copy `design.md` and `LAW_BOOK.md` into your game's repo.
+   Take `SHOT_SHEET.md` too if you plan to make videos.
 2. Put your raw notes in `notes.txt`. Rough is fine: decisions, numbers, reasons, things that must
    never happen, and things you haven't decided.
 3. Give your LLM this prompt:
@@ -26,14 +30,24 @@ changes, the document says what else has to change.
 From then on, `design.md` is your game's design. The prompts for changing it and adding to it are in
 [`LAW_BOOK.md`](LAW_BOOK.md).
 
+## Make a video for it
+
+Write one prompt that asks for all the shots, instead of making each shot as its own clip. In our test
+of 20 short films, 2 of 30 cuts showed a slip when the shots were made together, against 21 of 30 when
+they were made apart. That was one video model, 16-second films and AI judges.
+
+[`SHOT_SHEET.md`](SHOT_SHEET.md) has the template to fill in, the prompts, a real example and what we
+didn't test. [Watch the films side by side](https://joshrutz.com/experiments/ai-film-shots.html).
+
 ## Files
 
 | File | What it is |
 |---|---|
 | [`design.md`](design.md) | The blank design document. Fill in every `<placeholder>`. |
 | [`LAW_BOOK.md`](LAW_BOOK.md) | The rules, an example, the prompts, and where it still slips. |
+| [`SHOT_SHEET.md`](SHOT_SHEET.md) | How to prompt an AI video so its shots match, with a template. |
 
-## Does it work?
+## Does the Law Book work?
 
 We tested five layouts on six invented games, with four rounds of LLM edits each. These are the
 mistakes we found in the finished documents.
@@ -50,6 +64,6 @@ That's a good sign, not proof. Most of the gap to ordinary chapters comes from o
 
 ## Credit
 
-The idea came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
-document should be laid out so AI can understand, maintain and expand it. Claude designed and tested
-the layouts. If you reuse this, please credit Josh Rutz.
+Both ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
+document should be laid out so AI can understand, maintain and expand it, and what keeps the shots of
+an AI video coherent. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
