@@ -8,13 +8,14 @@ changes, the document says what else has to change.
 
 Your game will also need a trailer or a cutscene. For that there is [`SHOT_SHEET.md`](SHOT_SHEET.md),
 a guide to AI videos whose shots belong together. If AI will draw your characters, there is
-[`LOOK_BOOK.md`](LOOK_BOOK.md), a style guide that helps them stay the same.
+[`LOOK_BOOK.md`](LOOK_BOOK.md), a style guide that helps them stay the same. If AI will write your
+music, there is [`SCORE_BOOK.md`](SCORE_BOOK.md), which helps it sound like one world.
 
 ## Start a new game
 
 1. Click **Use this template** on GitHub, or copy `design.md` and `LAW_BOOK.md` into your game's repo.
    Take `SHOT_SHEET.md` too if you plan to make videos, and `LOOK_BOOK.md` if AI will draw your
-   characters.
+   characters, and `SCORE_BOOK.md` if AI will write your music.
 2. Put your raw notes in `notes.txt`. Rough is fine: decisions, numbers, reasons, things that must
    never happen, and things you haven't decided.
 3. Give your LLM this prompt:
@@ -51,6 +52,16 @@ company's models and AI judges.
 [`LOOK_BOOK.md`](LOOK_BOOK.md) has the template, the prompts, how to describe movement, smoke and
 light, and what we didn't test.
 
+## Keep the music in one world
+
+Send the theme tune as notes, not as words, and send one approved clip as the sound. In our test, the
+tune turned up in 65 of 72 pieces when sent as notes, and in 1 of 72 when its notes were named in the
+prompt. The catch: every full guide we tried lost much of the scene's mood. That was one small free
+model, six invented worlds, and software doing the listening.
+
+[`SCORE_BOOK.md`](SCORE_BOOK.md) has the template, what to do if your tool takes only words, and what
+we didn't test.
+
 ## Files
 
 | File | What it is |
@@ -59,6 +70,7 @@ light, and what we didn't test.
 | [`LAW_BOOK.md`](LAW_BOOK.md) | The rules, an example, the prompts, and where it still slips. |
 | [`SHOT_SHEET.md`](SHOT_SHEET.md) | How to prompt an AI video so its shots match, with a template. |
 | [`LOOK_BOOK.md`](LOOK_BOOK.md) | A style guide for AI pictures and clips: character, look, light, effects and movement. |
+| [`SCORE_BOOK.md`](SCORE_BOOK.md) | A style guide for AI music: theme tune, tempo and sound. |
 
 ## Does the Law Book work?
 
@@ -77,6 +89,7 @@ That's a good sign, not proof. Most of the gap to ordinary chapters comes from o
 
 ## Credit
 
-All three ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
+All four ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
 document should be laid out so AI can understand, maintain and expand it, what keeps the shots of an
-AI video coherent, and what kind of style guide keeps AI-made characters and style the same. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
+AI video coherent, and what kind of style guide keeps AI-made characters and style the same, and
+then the same for music. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
