@@ -10,12 +10,14 @@ Your game will also need a trailer or a cutscene. For that there is [`SHOT_SHEET
 a guide to AI videos whose shots belong together. If AI will draw your characters, there is
 [`LOOK_BOOK.md`](LOOK_BOOK.md), a style guide that helps them stay the same. If AI will write your
 music, there is [`SCORE_BOOK.md`](SCORE_BOOK.md), which helps it sound like one world.
+For AI sound effects, there is [`SOUND_BOOK.md`](SOUND_BOOK.md).
 
 ## Start a new game
 
 1. Click **Use this template** on GitHub, or copy `design.md` and `LAW_BOOK.md` into your game's repo.
    Take `SHOT_SHEET.md` too if you plan to make videos, and `LOOK_BOOK.md` if AI will draw your
    characters, and `SCORE_BOOK.md` if AI will write your music.
+   For AI sound effects, take `SOUND_BOOK.md` and `sound_finish.py`.
 2. Put your raw notes in `notes.txt`. Rough is fine: decisions, numbers, reasons, things that must
    never happen, and things you haven't decided.
 3. Give your LLM this prompt:
@@ -62,6 +64,17 @@ model, six invented worlds, and software doing the listening.
 [`SCORE_BOOK.md`](SCORE_BOOK.md) has the template, what to do if your tool takes only words, and what
 we didn't test.
 
+## Keep sound effects in one world
+
+Ask for each sound in one short sentence, then give every sound the same edit: same length, tone, echo
+and loudness. In our test, listening software named the right sound 81 times out of 100 with one
+sentence, and 44 with a full style guide in the request. The edit raised how often one-sentence sounds
+matched their world from 58 to 92, and may cost some of the naming (69 after the edit). That was one
+free generator and three invented worlds, and no person judged the sounds.
+
+[`SOUND_BOOK.md`](SOUND_BOOK.md) has the template, the settings we used and what we didn't test.
+[`sound_finish.py`](sound_finish.py) does the edit for a whole folder.
+
 ## Files
 
 | File | What it is |
@@ -71,6 +84,8 @@ we didn't test.
 | [`SHOT_SHEET.md`](SHOT_SHEET.md) | How to prompt an AI video so its shots match, with a template. |
 | [`LOOK_BOOK.md`](LOOK_BOOK.md) | A style guide for AI pictures and clips: character, look, light, effects and movement. |
 | [`SCORE_BOOK.md`](SCORE_BOOK.md) | A style guide for AI music: theme tune, tempo and sound. |
+| [`SOUND_BOOK.md`](SOUND_BOOK.md) | A style guide for AI sound effects: a short request and one fixed edit. |
+| [`sound_finish.py`](sound_finish.py) | The edit from the Sound Book, for a folder of sounds. |
 
 ## Does the Law Book work?
 
@@ -89,7 +104,7 @@ That's a good sign, not proof. Most of the gap to ordinary chapters comes from o
 
 ## Credit
 
-All four ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
+All five ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
 document should be laid out so AI can understand, maintain and expand it, what keeps the shots of an
 AI video coherent, and what kind of style guide keeps AI-made characters and style the same, and
-then the same for music. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
+then the same for music and for sound effects. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
