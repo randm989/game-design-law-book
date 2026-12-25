@@ -7,12 +7,14 @@ decision gets a number and one home, and lists what it leans on and what it hold
 changes, the document says what else has to change.
 
 Your game will also need a trailer or a cutscene. For that there is [`SHOT_SHEET.md`](SHOT_SHEET.md),
-a guide to AI videos whose shots belong together.
+a guide to AI videos whose shots belong together. If AI will draw your characters, there is
+[`LOOK_BOOK.md`](LOOK_BOOK.md), a style guide that helps them stay the same.
 
 ## Start a new game
 
 1. Click **Use this template** on GitHub, or copy `design.md` and `LAW_BOOK.md` into your game's repo.
-   Take `SHOT_SHEET.md` too if you plan to make videos.
+   Take `SHOT_SHEET.md` too if you plan to make videos, and `LOOK_BOOK.md` if AI will draw your
+   characters.
 2. Put your raw notes in `notes.txt`. Rough is fine: decisions, numbers, reasons, things that must
    never happen, and things you haven't decided.
 3. Give your LLM this prompt:
@@ -39,6 +41,16 @@ they were made apart. That was one video model, 16-second films and AI judges.
 [`SHOT_SHEET.md`](SHOT_SHEET.md) has the template to fill in, the prompts, a real example and what we
 didn't test. [Watch the films side by side](https://joshrutz.com/experiments/ai-film-shots.html).
 
+## Keep a character the same
+
+Make one picture that shows the character close up and from every side. Check it against your written
+facts, then send both with every request. In our test, judges scored "same character" 72 out of 100
+with such a picture and 49 with full written guides alone. That was three invented characters, one
+company's models and AI judges.
+
+[`LOOK_BOOK.md`](LOOK_BOOK.md) has the template, the prompts, how to describe movement, smoke and
+light, and what we didn't test.
+
 ## Files
 
 | File | What it is |
@@ -46,6 +58,7 @@ didn't test. [Watch the films side by side](https://joshrutz.com/experiments/ai-
 | [`design.md`](design.md) | The blank design document. Fill in every `<placeholder>`. |
 | [`LAW_BOOK.md`](LAW_BOOK.md) | The rules, an example, the prompts, and where it still slips. |
 | [`SHOT_SHEET.md`](SHOT_SHEET.md) | How to prompt an AI video so its shots match, with a template. |
+| [`LOOK_BOOK.md`](LOOK_BOOK.md) | A style guide for AI pictures and clips: character, look, light, effects and movement. |
 
 ## Does the Law Book work?
 
@@ -64,6 +77,6 @@ That's a good sign, not proof. Most of the gap to ordinary chapters comes from o
 
 ## Credit
 
-Both ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
-document should be laid out so AI can understand, maintain and expand it, and what keeps the shots of
-an AI video coherent. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
+All three ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
+document should be laid out so AI can understand, maintain and expand it, what keeps the shots of an
+AI video coherent, and what kind of style guide keeps AI-made characters and style the same. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
