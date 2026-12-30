@@ -44,6 +44,10 @@ they were made apart. That was one video model, 16-second films and AI judges.
 [`SHOT_SHEET.md`](SHOT_SHEET.md) has the template to fill in, the prompts, a real example and what we
 didn't test. [Watch the films side by side](https://joshrutz.com/experiments/ai-film-shots.html).
 
+If you need exact placement and camera angles, build the scene from plain 3D boxes first, repaint its key
+frames as real pictures, and let the video tool fill in between. The Shot Sheet has the steps and prompts.
+That part rests on one short scene.
+
 ## Keep a character the same
 
 Make one picture that shows the character close up and from every side. Check it against your written
@@ -104,7 +108,7 @@ That's a good sign, not proof. Most of the gap to ordinary chapters comes from o
 
 ## Credit
 
-All five ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
+All of these ideas came from **Josh Rutz** ([joshrutz.com](https://joshrutz.com)), who asked how a game design
 document should be laid out so AI can understand, maintain and expand it, what keeps the shots of an
-AI video coherent, and what kind of style guide keeps AI-made characters and style the same, and
+AI video coherent, whether a blocky 3D model can plan them, and what kind of style guide keeps AI-made characters and style the same, and
 then the same for music and for sound effects. Claude designed and ran the tests. If you reuse this, please credit Josh Rutz.
