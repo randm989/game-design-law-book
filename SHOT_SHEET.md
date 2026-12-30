@@ -16,6 +16,8 @@ Shots made together match far better than shots made apart. The likely reason: a
 
 The key habit, tested: **put every cut that matters inside a block.** Then put the breaks between blocks where the story jumps anyway: a new place, a new time, a new person **(advice)**. The same hero in two blocks needs extra care: see step 4 below.
 
+If the film must match an exact picture in your head, start with "Plan it in a toy model first" further down.
+
 ## Template (copy from here)
 
 Fill in the square brackets, and leave the brackets out. Paste each block into your video tool as one prompt, and set the tool's own length to match (16 seconds here). If your tool stops sooner, use fewer shots. We tested four shots of four seconds. STYLE goes into every block word for word. So does CHARACTER, as long as it is the same person; only what they carry may change between blocks. PLACE changes when the story moves.
@@ -72,6 +74,55 @@ Some tools make only one shot at a time. Then use what helped in our separate-cl
 - **Try starting a clip from the last frame of the one before (advice).**
 
 The counts here come from eight films and were an extra look after the main results, so treat them as a hint.
+
+## Plan it in a toy model first
+
+Use this when you have an exact picture in your head: who stands where, how the camera moves, when things happen. Build the scene from plain boxes and balls in 3D (Blender and three.js both work for this), settle everything there, and use the video tool only for the polish. The idea is Josh Rutz's.
+
+**What backs it:** one four-second scene, one try of each way, made with Kling. "Off" is how far things were from the plan, on average, as a share of the picture's width. A hint, not a law.
+
+| What we gave the video tool | Off the plan | Look |
+|---|---|---|
+| Exact words only | 12% | Real, or mostly |
+| Words and four stills of the toy model | 4% | Still toys |
+| Words and the toy film as a guide video | 1% | Still toys, though the prompt said to copy nothing of the look |
+| Two stills repainted as real, used as first and last frame | 4% (8% near the end) | Real |
+
+The last row is not a fair race with the others: another Kling model, another three seconds, and no cut.
+
+**The lesson:** the tool kept what we showed it, the good layout and the bad look alike. So show it the layout *and* the look you want.
+
+1. **Build the toy film.** Fix placement, timing and camera there, where changes cost no credits. Look at 16 to 20 frames after each change. Ours exposed eight mistakes before we spent a credit, such as a gardener putting a pumpkin back while facing away from the barrow.
+2. **Save the first and last frame of each shot.**
+3. **Have an image model repaint them as real.** Do the first one, then attach it when you paint the second, so the person and place match.
+4. **Compare the painted pair with the toy pair.** Is the camera's move still there? Ours lost it at this step, and the clip could not bring it back.
+5. **Give the pair to the video tool as first and last frame,** with the action and its times in words. Check the timing near the end, where ours slipped.
+
+We did this for one piece of one shot. Whole shots, cuts and longer films are not tested.
+
+**When not to use it:** first and last frames give you separate clips, and separate clips are where the action slips at cuts (see above). If shots that carry on from each other matter more than exact framing, write one prompt for the whole block. If framing matters more, use this and cut where time or place can jump **(advice)**.
+
+**Worth trying next (not tested):** a painted picture for the look and the toy film for the movement, both in one request.
+
+**Build the toy film** (any model that can write and run code; we did not test this prompt)
+
+```text
+Build this scene as a rough 3D film in Blender with Python: [scene, shot by shot, with times]. Use only plain boxes, balls and cylinders. Keep every position, time and camera setting as a number in one file, so I can change them. Show me 16 to 20 frames across the film. List anything that looks wrong: people cut off, things passing through each other, an action facing the wrong way, something that jumps sides at a cut.
+```
+
+**Repaint a frame as real** (adapted from our test; attach the toy frame)
+
+```text
+The attached picture is a rough 3D block model. Repaint it as one frame of a [real live-action film]. Keep the camera, the framing and the position, size and pose of everything exactly as they are. Replace every plain block with the real thing: [each person and object, with its materials]. No smooth, plain or box-shaped surfaces. STYLE: [your style line]. PLACE: [your place line]. CHARACTER: [your character line]. No text, no borders.
+```
+
+For the second frame, attach the first painted one too, and add: "The second picture is another frame of the same film, already repainted. The person, clothes, objects, place and light must match it. Take the camera, positions and pose only from the first picture."
+
+**Join the pair** (adapted from our test; give both painted pictures as first and last frame)
+
+```text
+One continuous [3]-second shot with no cuts, 16:9. It starts exactly on the first picture and ends exactly on the last picture. STYLE: [your style line]. PLACE: [your place line]. CHARACTER: [your character line]. Camera: [height, angle, how it moves]. Action: the [who] [does this] at [1.5]s, [does that] by [2.8]s. Exclude: text, captions, logos, split screen, borders, music, dialogue.
+```
 
 ## Prompts to use with it
 
@@ -160,3 +211,4 @@ From film craft:
 - We tested one video model (Kling 4.5 Preview), at 480p, with one person per film and no speech.
 - The judges were AI (Claude), looking at still frames from each cut. People watching the film may forgive more, or less.
 - We did not test how to join two blocks, or a film longer than 16 seconds. That is the next question for any film longer than one block.
+- The toy-model way rests on one scene and one try of each version.
